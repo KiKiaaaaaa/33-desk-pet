@@ -1,0 +1,57 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install deps
+        run: python -m pip install --upgrade pillow pyinstaller
+      - name: PyInstaller (Windows)
+        run: >
+          python -m PyInstaller --noconfirm --clean --windowed --onefile
+          --name "33pet" --icon "assets\pet33.ico"
+          --add-data "assets;assets" pet_win.py
+      - name: Build installer (Inno Setup)
+        run: |
+          choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "build\installer.iss"
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: |
+            dist/33pet.exe
+            dist/installer/33pet-setup.exe
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: python -m pip install --upgrade pillow pyobjc-framework-Cocoa pyobjc-framework-Quartz pyinstaller
+      - name: PyInstaller (macOS)
+        run: >
+          python -m PyInstaller --noconfirm --clean --windowed
+          --name "33桌宠" --icon assets/pet33.icns
+          --add-data "assets:assets"
+          --osx-bundle-identifier com.workbuddy.pet33 pet_mac.py
+      - name: Zip app
+        run: ditto -c -k --sequesterRsrc --keepParent "dist/33桌宠.app" "dist/33pet-macos.zip"
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-build
+          path: dist/33pet-macos.zip
