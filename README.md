@@ -23,12 +23,17 @@
 
 ## 下载安装
 
-到仓库的 **Releases / Actions** 获取构建产物：
+前往 **[Releases](https://github.com/KiKiaaaaaa/33-desk-pet/releases)** 下载最新版本：
 
-- **macOS**：`33pet-macos.zip` → 解压得到 `33桌宠.app`，拖进「应用程序」即可。
-  - 首次打开若提示「无法验证开发者」：右键 `33桌宠.app` → 打开；或到「系统设置 → 隐私与安全性 → 仍要打开」。
-- **Windows**：`33pet-setup.exe`（安装包，可创建桌面快捷方式）或 `33pet.exe`（绿色单文件）。
-  - 首次运行如被 SmartScreen 拦截：点「更多信息 → 仍要运行」。
+| 平台 | 文件 | 说明 |
+| --- | --- | --- |
+| macOS | `33pet-macos.zip` | 解压得到 `33桌宠.app`，拖进「应用程序」即可 |
+| Windows | `33pet-setup.exe` | 安装包，可创建桌面快捷方式 |
+| Windows | `33pet.exe` | 绿色单文件版，双击即用 |
+
+- macOS 首次打开若提示「无法验证开发者」：右键 `33桌宠.app` → 打开；或到「系统设置 → 隐私与安全性 → 仍要打开」。
+- Windows 首次运行如被 SmartScreen 拦截：点「更多信息 → 仍要运行」。
+- 构建产物由 GitHub Actions 在 Windows / macOS runner 上自动打包（见 `.github/workflows/build.yml`）。
 
 ## 使用方法
 
