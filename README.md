@@ -72,10 +72,13 @@ python  pet_win.py  --selftest
 bash build/build_mac.sh            # 产出 dist/33桌宠.app
 
 # Windows（需在 Windows 上执行）
-build\build_win.bat                # 产出 dist\33pet.exe
+build\build_win.bat                # 产出 dist\33pet\（目录版，安装包用）+ dist\portable\33pet.exe（绿色单文件版）
 # 安装包（Inno Setup 6）：
 ISCC.exe build\installer.iss       # 产出 dist\installer\33pet-setup.exe
 ```
+
+> Windows 安装包打包的是 **目录版（`--onedir`）**：素材直接躺在安装目录里，双击秒开。
+> 早先的版本用 `--onefile`，每次启动都要把约 150MB 素材解压到临时目录，首次启动会卡住十几秒甚至一两分钟，看起来像「卡在桌面」。
 
 也可以直接推送代码：GitHub Actions（`.github/workflows/build.yml`）会在 Windows 与 macOS runner 上自动打包，
 产物在对应运行的 Artifacts 中下载。
