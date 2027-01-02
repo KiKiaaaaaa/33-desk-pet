@@ -187,6 +187,23 @@ pet33-custom/
 - 睡觉：`SLEEP_AFTER=300`、`SLEEP_EPS=0.8`；macOS 用 `NSEvent.mouseLocation()`，Windows 用 `root.winfo_pointerxy()` 采样全局鼠标维护 `last_activity`；`sleep_blocked()` 在抱抱 / 麦克风 / 拖动 / 面板 / 小动作时不算静置；`draw_pet()` / `tick()` 取 `looks_sleep/<look_key>.png`（带缓存，缺图回退普通立绘）。
 - 单品切图与睡觉立绘的提取 / 生成方法见 `assets/pieces/README.md` 与 `tools/make_sleep_looks.py`。
 
+## 下载量
+
+<!-- DOWNLOADS:START -->
+
+**累计下载：123 次** · 截至 2027-01-02 · 共 2 个 Release · 每日自动快照
+
+![下载量趋势](docs/downloads.svg)
+
+| Release | 发布时间 | 下载量 | 各安装包下载 |
+| --- | --- | ---: | --- |
+| **v1.0.1** | 2026-12-27 | **122** | `33pet-macos.zip` 34 · `33pet-setup.exe` 45 · `33pet.exe` 43 |
+| **v1.0.0** | 2026-12-27 | **1** | `33pet-macos.zip` 1 |
+
+> 数据来自 GitHub Releases API：`docs/downloads.json` 每天存一条快照（每个 Release / 每个安装包的下载量），`docs/downloads.svg` 与上表由 `tools/track_downloads.py` 生成，GitHub Actions 每天自动更新。
+
+<!-- DOWNLOADS:END -->
+
 ## 许可 / License
 
 本项目采用 **非商业许可（33桌宠 Non-Commercial License 1.0）**，完整条款见 [LICENSE](LICENSE)。要点：

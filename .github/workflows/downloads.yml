@@ -1,0 +1,44 @@
+name: downloads-snapshot
+
+# 下载量快照：每天定时 + 手动触发 + Release 发布/变更时，记录一次各 Release / 安装包的 download_count，
+# 更新 docs/downloads.json、docs/downloads.svg 与 README 底部「下载量」区块。
+on:
+  schedule:
+    - cron: '23 1 * * *'      # 每天 UTC 01:23（北京时间 09:23）自动快照
+  workflow_dispatch:
+  release:
+    types: [published, edited]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: downloads-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 抓取下载量并更新快照 / 趋势图 / README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/track_downloads.py --repo "${{ github.repository }}"
+
+      - name: 提交变更
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/downloads.json docs/downloads.svg README.md
+          if git diff --cached --quiet; then
+            echo "下载量没有变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore(downloads): 更新下载量快照与趋势图 [skip ci]"
+          git push

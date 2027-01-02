@@ -1,0 +1,51 @@
+{
+  "repo": "KiKiaaaaaa/33-desk-pet",
+  "updated_at": "2027-01-02T05:10:18Z",
+  "releases": [
+    {
+      "tag": "v1.0.0",
+      "name": "33桌宠 v1.0.0",
+      "published_at": "2026-12-27T14:37:28Z",
+      "prerelease": false,
+      "assets": [
+        "33pet-macos.zip"
+      ]
+    },
+    {
+      "tag": "v1.0.1",
+      "name": "33桌宠 v1.0.1",
+      "published_at": "2026-12-27T14:42:28Z",
+      "prerelease": false,
+      "assets": [
+        "33pet-macos.zip",
+        "33pet-setup.exe",
+        "33pet.exe"
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "date": "2027-01-02",
+      "captured_at": "2027-01-02T05:10:18Z",
+      "total": 123,
+      "releases": [
+        {
+          "tag": "v1.0.0",
+          "downloads": 1,
+          "assets": {
+            "33pet-macos.zip": 1
+          }
+        },
+        {
+          "tag": "v1.0.1",
+          "downloads": 122,
+          "assets": {
+            "33pet-macos.zip": 34,
+            "33pet-setup.exe": 45,
+            "33pet.exe": 43
+          }
+        }
+      ]
+    }
+  ]
+}
