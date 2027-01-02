@@ -299,8 +299,7 @@ def render_readme_block(doc):
     line = "**累计下载：%s 次** · 截至 %s" % (_fmt_int(total), latest.get("date") or "—")
     if prev is not None:
         delta = total - int(prev.get("total") or 0)
-        line += " · 较上次快照 %s%s" % ("+" if delta >= 0 else "", _fmt_int(delta) if abs(delta) < 10000 else delta)
-    line += " · 共 %d 个 Release · 每日自动快照" % len(rows)
+        line += " · 较上次 %s%s" % ("+" if delta >= 0 else "", _fmt_int(delta) if abs(delta) < 10000 else delta)
 
     out = [line, "", "![下载量趋势](docs/downloads.svg)", ""]
     out.append("| Release | 发布时间 | 下载量 | 各安装包下载 |")
@@ -316,9 +315,6 @@ def render_readme_block(doc):
         else:
             files = "—"
         out.append("| **%s** | %s | **%s** | %s |" % (r["tag"], pub, _fmt_int(r.get("downloads") or 0), files))
-    out.append("")
-    out.append("> 数据来自 GitHub Releases API：`docs/downloads.json` 每天存一条快照（每个 Release / 每个安装包的下载量），"
-               "`docs/downloads.svg` 与上表由 `tools/track_downloads.py` 生成，GitHub Actions 每天自动更新。")
     return "\n".join(out)
 
 
