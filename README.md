@@ -191,12 +191,13 @@ pet33-custom/
 
 <!-- DOWNLOADS:START -->
 
-**累计下载：123 次** · 截至 2027-01-02 · 共 2 个 Release · 每日自动快照
+**累计下载：123 次** · 截至 2027-01-02 · 共 3 个 Release · 每日自动快照
 
 ![下载量趋势](docs/downloads.svg)
 
 | Release | 发布时间 | 下载量 | 各安装包下载 |
 | --- | --- | ---: | --- |
+| **v2.0.0** | 2027-01-02 | **0** | `33pet-macos.zip` 0 · `33pet-setup.exe` 0 · `33pet.exe` 0 |
 | **v1.0.1** | 2026-12-27 | **122** | `33pet-macos.zip` 34 · `33pet-setup.exe` 45 · `33pet.exe` 43 |
 | **v1.0.0** | 2026-12-27 | **1** | `33pet-macos.zip` 1 |
 
