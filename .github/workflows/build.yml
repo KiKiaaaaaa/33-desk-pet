@@ -42,7 +42,7 @@ jobs:
         shell: bash
         run: |
           TAG="${GITHUB_REF#refs/tags/}"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "33桌宠 $TAG" --notes "33桌宠 $TAG · 非商业开源桌面宠物" --target "$GITHUB_SHA"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "鸽的桌宠 $TAG" --notes "鸽的桌宠 $TAG · 换装面板版 · 非商业开源桌面宠物" --target "$GITHUB_SHA"
           gh release upload "$TAG" dist/33pet.exe dist/installer/33pet-setup.exe --clobber
 
   macos:
@@ -73,5 +73,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${GITHUB_REF#refs/tags/}"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "33桌宠 $TAG" --notes "33桌宠 $TAG · 非商业开源桌面宠物" --target "$GITHUB_SHA"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "鸽的桌宠 $TAG" --notes "鸽的桌宠 $TAG · 换装面板版 · 非商业开源桌面宠物" --target "$GITHUB_SHA"
           gh release upload "$TAG" dist/33pet-macos.zip --clobber
