@@ -38,7 +38,7 @@ jobs:
       - name: Upload to Release (tag push)
         if: startsWith(github.ref, 'refs/tags/')
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         shell: bash
         run: |
           TAG="${GITHUB_REF#refs/tags/}"
@@ -70,7 +70,7 @@ jobs:
       - name: Upload to Release (tag push)
         if: startsWith(github.ref, 'refs/tags/')
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         run: |
           TAG="${GITHUB_REF#refs/tags/}"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "鸽的桌宠 $TAG" --notes "鸽的桌宠 $TAG · 换装面板版 · 非商业开源桌面宠物" --target "$GITHUB_SHA"
