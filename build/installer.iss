@@ -1,6 +1,6 @@
-; 33桌宠 Windows 安装包（Inno Setup 6）
-#define MyAppName "33桌宠"
-#define MyAppVersion "1.0.0"
+; 鸽的桌宠 Windows 安装包（Inno Setup 6）
+#define MyAppName "鸽的桌宠"
+#define MyAppVersion "2.0.0"
 #define MyAppExeName "33pet.exe"
 
 [Setup]

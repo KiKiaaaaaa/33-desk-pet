@@ -57,11 +57,11 @@ jobs:
       - name: PyInstaller (macOS)
         run: >
           python -m PyInstaller --noconfirm --clean --windowed
-          --name "33桌宠" --icon assets/pet33.icns
+          --name "鸽的桌宠" --icon assets/pet33.icns
           --add-data "assets:assets"
           --osx-bundle-identifier com.workbuddy.pet33 pet_mac.py
       - name: Zip app
-        run: ditto -c -k --sequesterRsrc --keepParent "dist/33桌宠.app" "dist/33pet-macos.zip"
+        run: ditto -c -k --sequesterRsrc --keepParent "dist/鸽的桌宠.app" "dist/33pet-macos.zip"
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
